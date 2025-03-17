@@ -18,7 +18,7 @@ Use **lowercase** tags followed by a colon (`:`) and a space to categorize chang
 
 ---
 
-# tag examples  
+## tag examples  
 **All commit messages must use lowercase tags and English text**: 
  
 ```
