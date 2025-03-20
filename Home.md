@@ -10,7 +10,7 @@ The goal of this college project is to develop a robust Airline Management Syste
 
 ### Existing Documentation
 | Page | Description |
-| [⚙️ API Services](https://github.com/AlissonGSantos/DAC-UFPR-Trabalho-Final/wiki/API_Services) | Complete endpoint documentation |
 |------|-------------|
+| [⚙️ API Services](https://github.com/AlissonGSantos/DAC-UFPR-Trabalho-Final/wiki/API_Services) | Complete endpoint documentation |
 | [📝 Standardized Commit Messages](https://github.com/AlissonGSantos/DAC-UFPR-Trabalho-Final/wiki/Standardized-Commit-Message) | Guidelines for consistent commit history |
 | [🔀 Pull Request Standards](https://github.com/AlissonGSantos/DAC-UFPR-Trabalho-Final/wiki/Standardized-Pull-Requests) | PR creation and review workflow |
