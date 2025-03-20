@@ -29,15 +29,14 @@ Use **lowercase** tags followed by a colon (`:`) and a space to categorize chang
 ---
 
 ## tag examples  
-**All commit messages must use lowercase tags and English text**: 
- 
+**All commit messages must use an issue number, lowercase tags, and English text:**
 ```
- - wip: initial draft of payment gateway integration (not tested)  
- - fix: prevent null pointer exceptions in user profile loader  
- - chore: upgrade webpack from v5.75.0 to v5.82.0  
- - feat: implement password strength meter component  
- - docs: add contribution guidelines to CONTRIBUTING.md  
- - style: adjust code indentation in search module  
- - refactor: migrate class components to hooks in settings UI  
- - test: add e2e tests for checkout workflow  
+ - #7 wip: initial draft of payment gateway integration (not tested)  
+ - #25 fix: prevent null pointer exceptions in user profile loader  
+ - #42 chore: upgrade webpack from v5.75.0 to v5.82.0  
+ - #13 feat: implement password strength meter component  
+ - #80 docs: add contribution guidelines to CONTRIBUTING.md  
+ - #16 style: adjust code indentation in search module  
+ - #34 refactor: migrate class components to hooks in settings UI  
+ - #13 test: add e2e tests for checkout workflow
 ```
