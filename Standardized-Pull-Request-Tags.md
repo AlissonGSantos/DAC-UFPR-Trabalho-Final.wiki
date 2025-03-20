@@ -42,7 +42,7 @@ Use **UPPERCASE** tags in square brackets (`[TAG]`) followed by a space to categ
 ---
 
 ### Examples of PR Titles  
-
+```
  - [WIP] Draft payment gateway integration
  - [WIP/FEAT] Add user profile export button ()  
  - [FIX] Resolve profile loader null exceptions
@@ -52,3 +52,4 @@ Use **UPPERCASE** tags in square brackets (`[TAG]`) followed by a space to categ
  - [STYLE] Standardize indentation in search module
  - [REFACTOR] Migrate settings UI to React hooks
  - [TEST] Add checkout flow E2E tests
+```
