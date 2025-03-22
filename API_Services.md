@@ -506,7 +506,8 @@
   "nome": "string",
   "cpf": "string",
   "email": "string",
-  "telefone": "string"
+  "telefone": "string",
+  "senha": "string"
 }
 ```
 **Resposta**
@@ -537,7 +538,8 @@
 {
   "nome": "string",
   "email": "string",
-  "telefone": "string"
+  "telefone": "string",
+  "senha": "string"
 }
 ```
 **Resposta**
@@ -563,3 +565,12 @@
 **Resposta**
 
 **Sucesso**: 200
+```json
+{
+  "codigo": "number",
+  "nome": "string",
+  "cpf": "string",
+  "email": "string",
+  "telefone": "string"
+}
+```
