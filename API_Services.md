@@ -20,7 +20,18 @@
   "usuario": {
     "codigo": "string",
     "cpf": "string",
-    "email": "string"
+    "email": "string",
+    "nome": "string",
+    "saldo_milhas": "number",
+    "endereco": {
+      "cep": "string",
+      "uf": "string",
+      "cidade": "string",
+      "bairro": "string",
+      "rua": "string",
+      "numero": "string",
+      "complemento": "string"
+    }
   }
 }
 ```
@@ -29,6 +40,8 @@
   - Email e/ou senha incorretos
 ### Logout
 **Endpoint**: POST `/logout`
+
+**Authorization**: `bearer token`
 
 **Requisição**
 ```json
@@ -39,6 +52,11 @@
 **Resposta**
 
 **Sucesso**: 200
+```json
+{
+  "login": "string"
+}
+```
 ## MS Cliente
 ### Autocadastro
 **Endpoint**: POST `/clientes`
@@ -65,11 +83,20 @@
 **Sucesso**: 201
 ```json
 {
+  "codigo": "string",
   "cpf": "string",
   "email": "string",
   "nome": "string",
   "saldo_milhas": "number",
-  "codigo": "string"
+  "endereco": {
+    "cep": "string",
+    "uf": "string",
+    "cidade": "string",
+    "bairro": "string",
+    "rua": "string",
+    "numero": "string",
+    "complemento": "string"
+  }
 }
 ```
 **Falha**: 
@@ -84,9 +111,20 @@
 ```json
 [
   {
-    "codigo": "number",
+    "codigo": "string",
+    "cpf": "string",
     "email": "string",
-    "cpf": "string"
+    "nome": "string",
+    "saldo_milhas": "number",
+    "endereco": {
+      "cep": "string",
+      "uf": "string",
+      "cidade": "string",
+      "bairro": "string",
+      "rua": "string",
+      "numero": "string",
+      "complemento": "string"
+    }
   },
   ...
 ]
@@ -104,9 +142,20 @@
 **Sucesso**: 200
 ```json
 {
-  "codigo": "number",
+  "codigo": "string",
+  "cpf": "string",
   "email": "string",
-  "cpf": "string"
+  "nome": "string",
+  "saldo_milhas": "number",
+  "endereco": {
+    "cep": "string",
+    "uf": "string",
+    "cidade": "string",
+    "bairro": "string",
+    "rua": "string",
+    "numero": "string",
+    "complemento": "string"
+  }
 }
 ```
 
@@ -116,6 +165,41 @@
   - Token JWT inválido
 - 404
   - Código de usuário inexistente
+### Listar reservas
+**Endpoint**: GET `/clientes/{codigo_cliente}/reservas`
+
+**Authorization**: `bearer toker`
+
+**Parâmetros**
+- (Path) "codigo_cliente": "number"
+
+**Resposta**
+
+**Sucesso**: 200
+```json
+[
+	{
+	  "codigo": "string",
+	  "data": "string",
+	  "estado": "enum(CRIADA, CHECKIN, NAO_REALIZADA, CANCELADA, CANCELADA_VOO, EMBARCADA, REALIZADA)",
+	  "codigo_cliente": "number",
+	  "valor": "number",
+	  "milhas_utilizadas": "number",
+	  "quantidade_poltronas": "number",
+	  "voo": {
+	    "codigo": "number",
+		"estado": "enum(CONFIRMADO, REALIZADO, CANCELADO)",
+	    "aeroporto_origem": {
+	      "codigo": "string"
+	    },
+	    "aeroporto_destino": {
+	      "codigo": "string"
+	    } 
+	  }
+	},
+	...
+]
+```
 
 ### Comprar milhas
 **Endpoint**: PUT `/clientes/{codigo_cliente}/milhas`
@@ -321,13 +405,42 @@
 **Sucesso**: 200
 ```json
 {
-  "codigo": "string",
-  "estado": "enum(CONFIRMADO, REALIZADO, CANCELADO)"
+  "codigo": "number",
+  "data": "string",
+  "valor_passagem": "number",
+  "quantidade_poltronas_total": "number",
+  "quantidade_poltronas_ocupadas": "number",
+  "estado": "enum(CONFIRMADO, REALIZADO, CANCELADO)",
+  "aeroporto_origem": {
+    "codigo": "string"
+  },
+  "aeroporto_destino": {
+    "codigo": "string"
+  } 
 }
 ```
 **Falha**:
 - 400
   - Troca ilegal de um estado para outro
+### Listar aeroportos
+**Endpoint**: GET `/aeroportos`
+
+**Authorization**: `bearer token`
+
+**Resposta**
+
+**Sucesso**: 200
+```json
+[
+  {
+    "codigo": "string",
+    "nome": "string",
+    "cidade": "string",
+    "uf": "string"
+  }
+]
+```
+
 ## MS Reserva
 ### Efetuar reserva
 **Endpoint**: POST `/reservas`
@@ -447,8 +560,22 @@
 ```json
 {
   "codigo": "string",
+  "data": "string",
   "estado": "enum(CRIADA, CHECKIN, NAO_REALIZADA, CANCELADA, CANCELADA_VOO, EMBARCADA, REALIZADA)",
-  "codigo_cliente": "number"
+  "codigo_cliente": "number",
+  "valor": "number",
+  "milhas_utilizadas": "number",
+  "quantidade_poltronas": "number",
+  "voo": {
+    "codigo": "number",
+	"estado": "enum(CONFIRMADO, REALIZADO, CANCELADO)",
+    "aeroporto_origem": {
+      "codigo": "string"
+    },
+    "aeroporto_destino": {
+      "codigo": "string"
+    } 
+  }
 }
 ```
 **Falha**:
