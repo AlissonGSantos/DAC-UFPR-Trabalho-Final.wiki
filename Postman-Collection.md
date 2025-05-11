@@ -1,6 +1,6 @@
 **Download the collection and import it in Postman**
 
 > [!note]
-> Versão atualizada 2.1
+> Versão atualizada 3.0
 
-[Services DAC.postman_collection.json](https://github.com/user-attachments/files/20000579/Services.DAC.postman_collection.json)
+[Services DAC.postman_collection.json](https://github.com/user-attachments/files/20151605/Services.DAC.postman_collection.json)
